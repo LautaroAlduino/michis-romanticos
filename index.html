@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un michi para vos 💗</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; color: #62394b;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    background: radial-gradient(circle at top, #fff8fb, #fce4ee 60%, #f8d6e4);
+  }
+  main {
+    width: min(100%, 430px); text-align: center; padding: 26px 22px 24px;
+    border: 1px solid #f4c8d9; border-radius: 28px;
+    background: rgba(255,255,255,.86); box-shadow: 0 18px 55px #b45b7b22;
+  }
+  .eyebrow { font-size: .9rem; letter-spacing: .08em; color: #b56c88; }
+  h1 { margin: 8px 0 18px; font-family: Georgia, serif; font-weight: 500; font-size: 2rem; }
+  .sticker-wrap {
+    min-height: 280px; display: grid; place-items: center; overflow: hidden;
+    border-radius: 22px; background: #fff; border: 1px solid #f8e2eb;
+  }
+  img { display: block; max-width: 100%; width: 100%; max-height: 340px; object-fit: contain; }
+  .phrase { min-height: 58px; margin: 18px 0; font-size: 1.45rem; font-weight: 750; color: #b04470; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 22px; width: 100%;
+    background: #d85f8c; color: white; font-size: 1rem; font-weight: 700;
+    cursor: pointer; box-shadow: 0 7px 18px #d85f8c44;
+  }
+  button:active { transform: scale(.98); }
+  .tiny { margin: 17px 0 0; color: #b77d94; font-size: .82rem; }
+  .fade { animation: pop .35s ease; }
+  @keyframes pop { from { opacity: .35; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">UNA PEQUEÑA SORPRESA 🐾</div>
+  <h1>Un michi para vos</h1>
+  <div class="sticker-wrap">
+    <img id="sticker" src="miau.webp" alt="Gatito con un ramo de rosas">
+  </div>
+  <div class="phrase" id="phrase">Sos hermosa 💗</div>
+  <button id="next">Mandame otro michi 🐱</button>
+  <p class="tiny">Hecho con cariño, especialmente para vos ✨</p>
+</main>
+<script>
+const items = [
+  { image: "miau.webp", alt: "Gatito con un ramo de rosas", phrase: "Sos hermosa 💗" },
+  { image: "besito.webp", alt: "Dos gatitos dándose un besito", phrase: "Qué linda que sos 😽" },
+  { image: "miau.webp", alt: "Gatito con un ramo de rosas", phrase: "Te merecés todas las flores 🌹" },
+  { image: "besito.webp", alt: "Dos gatitos dándose un besito", phrase: "Un besito para la más linda 💋" },
+  { image: "miau.webp", alt: "Gatito con un ramo de rosas", phrase: "No te olvides de lo especial que sos ✨" },
+  { image: "besito.webp", alt: "Dos gatitos dándose un besito", phrase: "Sos un amor 🥹💕" }
+];
+let previous = -1;
+document.getElementById("next").addEventListener("click", () => {
+  let index;
+  do { index = Math.floor(Math.random() * items.length); } while (items.length > 1 && index === previous);
+  previous = index;
+  const item = items[index];
+  const img = document.getElementById("sticker");
+  img.classList.remove("fade");
+  void img.offsetWidth;
+  img.src = item.image;
+  img.alt = item.alt;
+  img.classList.add("fade");
+  document.getElementById("phrase").textContent = item.phrase;
+});
+</script>
+</body>
+</html>
